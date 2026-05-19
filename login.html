@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lernovia Login</title>
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Cambria, serif;
+    }
+
+    body {
+      background: linear-gradient(to right,#c2e9fb,#a1c4fd);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .form-box {
+      background: white;
+      padding: 35px;
+      width: 350px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: navy;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 8px;
+      background: navy;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #001f5c;
+    }
+
+    p {
+      margin-top: 15px;
+    }
+
+    a {
+      text-decoration: none;
+      color: blue;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<form class="form-box" onsubmit="loginUser(event)">
+
+<h2>Login</h2>
+
+<input type="email" id="email" placeholder="Enter Email" required>
+
+<input type="password" id="password" placeholder="Enter Password" required>
+
+<button type="submit">Login</button>
+
+<p>
+Don't have account?
+<a href="signup.html">Signup</a>
+</p>
+
+</form>
+<script>
+
+async function loginUser(event){
+
+    event.preventDefault();
+
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+
+    const response = await fetch('http://localhost:5000/login',{
+
+        method:'POST',
+
+        headers:{
+            'Content-Type':'application/json'
+        },
+
+        body:JSON.stringify({
+            email,
+            password
+        })
+
+    });
+
+    const data = await response.json();
+
+    if(data.success){
+
+        localStorage.setItem('username', data.username);
+
+        alert(data.message);
+
+        window.location.href = 'homes.html';
+
+    }
+    else{
+
+        alert(data.message);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

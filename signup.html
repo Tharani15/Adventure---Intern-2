@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Signup</title>
+
+<style>
+
+body{
+    font-family:Cambria;
+    background:linear-gradient(to right,#89f7fe,#66a6ff);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.signup-box{
+
+    background:white;
+    padding:35px;
+    width:350px;
+    border-radius:15px;
+
+}
+
+h2{
+    text-align:center;
+    color:navy;
+}
+
+input{
+
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+
+}
+
+input[type="submit"]{
+
+    background:navy;
+    color:white;
+    border:none;
+    cursor:pointer;
+
+}
+
+p{
+    text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="signup-box">
+
+<h2>Signup</h2>
+
+<form onsubmit="signupUser(event)">
+
+<input type="text" id="name" placeholder="Enter Name" required>
+
+<input type="email" id="email" placeholder="Enter Email" required>
+
+<input type="password" id="password" placeholder="Enter Password" required>
+
+<input type="submit" value="Signup">
+
+</form>
+
+<p>
+Already have account?
+<a href="login.html">Login</a>
+</p>
+
+</div>
+
+<script>
+
+async function signupUser(event){
+
+    event.preventDefault();
+
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+
+    const response = await fetch('http://localhost:5000/signup',{
+
+        method:'POST',
+
+        headers:{
+            'Content-Type':'application/json'
+        },
+
+        body:JSON.stringify({
+            name,
+            email,
+            password
+        })
+
+    });
+
+    const data = await response.json();
+
+    alert(data.message);
+
+    if(data.success){
+
+        window.location.href = 'login.html';
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

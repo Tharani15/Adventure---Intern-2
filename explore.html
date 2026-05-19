@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Colleges</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Cambria;
+    }
+
+    body{
+      background:#f4f7ff;
+    }
+
+    nav{
+      background:navy;
+      padding:15px 40px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      color:white;
+      font-size:28px;
+      font-weight:bold;
+    }
+
+    .nav-links a{
+      color:white;
+      text-decoration:none;
+      margin-left:25px;
+      font-size:18px;
+    }
+
+    .heading{
+      text-align:center;
+      margin-top:40px;
+      color:navy;
+    }
+
+    .college-container{
+      width:90%;
+      margin:auto;
+      margin-top:40px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:25px;
+      margin-bottom:50px;
+    }
+
+    .college-card{
+      background:white;
+      padding:25px;
+      border-radius:15px;
+      box-shadow:0 0 10px rgba(0,0,0,0.1);
+      transition:0.3s;
+    }
+
+    .college-card:hover{
+      transform:translateY(-5px);
+    }
+
+    .college-card h2{
+      color:navy;
+      margin-bottom:15px;
+    }
+
+    .college-card p{
+      margin-top:10px;
+      line-height:1.5;
+    }
+
+    .more-btn{
+      margin-top:20px;
+      padding:10px 20px;
+      background:navy;
+      color:white;
+      border:none;
+      border-radius:5px;
+      cursor:pointer;
+    }
+
+    footer{
+      background:navy;
+      color:white;
+      text-align:center;
+      padding:15px;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">EduChoice</div>
+
+<div class="nav-links">
+
+<a href="homes.html">Home</a>
+<a href="abouts.html">About</a>
+<a href="explore.html">Explore</a>
+<a href="contacts.html">Contact</a>
+<a href="settings.html">Settings</a>
+
+</div>
+
+</nav>
+
+<div class="heading">
+
+<h1>Explore Top Colleges</h1>
+
+<p>Find your dream college here</p>
+
+</div>
+
+<div class="college-container">
+
+<div class="college-card">
+
+<h2>Anna University</h2>
+
+<p><strong>Rank:</strong> 1</p>
+
+<p><strong>Top Companies:</strong>
+TCS, Infosys, Wipro
+</p>
+
+<p><strong>Courses:</strong>
+CSE, ECE, EEE, IT
+</p>
+
+<button class="more-btn"
+onclick="showCollege('Anna University')">
+More
+</button>
+
+</div>
+
+<div class="college-card">
+
+<h2>SRM University</h2>
+
+<p><strong>Rank:</strong> 2</p>
+
+<p><strong>Top Companies:</strong>
+Google, Amazon, Microsoft
+</p>
+
+<p><strong>Courses:</strong>
+AI, Data Science, MBA
+</p>
+
+<button class="more-btn"
+onclick="showCollege('SRM University')">
+More
+</button>
+
+</div>
+
+<div class="college-card">
+
+<h2>VIT University</h2>
+
+<p><strong>Rank:</strong> 3</p>
+
+<p><strong>Top Companies:</strong>
+IBM, Accenture, Cognizant
+</p>
+
+<p><strong>Courses:</strong>
+Cyber Security, Robotics
+</p>
+
+<button class="more-btn"
+onclick="showCollege('VIT University')">
+More
+</button>
+
+</div>
+
+<div class="college-card">
+
+<h2>PSG College</h2>
+
+<p><strong>Rank:</strong> 4</p>
+
+<p><strong>Top Companies:</strong>
+Dell, HCL, Zoho
+</p>
+
+<p><strong>Courses:</strong>
+Mechanical, Civil, IT
+</p>
+
+<button class="more-btn"
+onclick="showCollege('PSG College')">
+More
+</button>
+
+</div>
+
+</div>
+
+<footer>
+
+© 2025 EduChoice Portal
+
+</footer>
+
+<script>
+
+function showCollege(collegeName){
+
+    alert("Opening details for " + collegeName);
+
+}
+
+</script>
+
+</body>
+</html>

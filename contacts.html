@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Contact</title>
+
+<style>
+
+body{
+    font-family:Cambria;
+}
+
+nav{
+    background:navy;
+    padding:15px;
+}
+
+nav a{
+    color:white;
+    margin-right:20px;
+    text-decoration:none;
+}
+
+.container{
+
+    width:500px;
+    margin:auto;
+    margin-top:50px;
+
+}
+
+input,textarea{
+
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+
+}
+
+button{
+
+    margin-top:20px;
+    padding:12px 25px;
+    background:navy;
+    color:white;
+    border:none;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<a href="homes.html">Home</a>
+<a href="abouts.html">About</a>
+<a href="explore.html">Explore</a>
+<a href="contacts.html">Contact</a>
+<a href="settings.html">Settings</a>
+
+</nav>
+
+<div class="container">
+
+<h2>Contact Us</h2>
+
+<input type="text" placeholder="Enter Name">
+
+<input type="email" placeholder="Enter Email">
+
+<textarea rows="5" placeholder="Message"></textarea>
+
+<button onclick="sendMessage()">
+Send Message
+</button>
+
+</div>
+
+<script>
+
+function sendMessage(){
+
+alert('Message Sent Successfully');
+
+}
+
+</script>
+
+</body>
+</html>

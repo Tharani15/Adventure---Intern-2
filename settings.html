@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Settings</title>
+
+<style>
+
+body{
+    font-family:Cambria;
+}
+
+nav{
+    background:navy;
+    padding:15px;
+}
+
+nav a{
+    color:white;
+    margin-right:20px;
+    text-decoration:none;
+}
+
+.container{
+
+    width:400px;
+    margin:auto;
+    margin-top:60px;
+    text-align:center;
+
+}
+
+button{
+
+    padding:12px 25px;
+    background:red;
+    color:white;
+    border:none;
+    cursor:pointer;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<a href="homes.html">Home</a>
+<a href="abouts.html">About</a>
+<a href="explore.html">Explore</a>
+<a href="contacts.html">Contact</a>
+<a href="settings.html">Settings</a>
+
+</nav>
+
+<div class="container">
+
+<h2>Settings</h2>
+
+<h3 id="user"></h3>
+
+<button onclick="logout()">Logout</button>
+
+</div>
+
+<script>
+
+document.getElementById('user').innerHTML =
+'Logged in as: ' + localStorage.getItem('username');
+
+function logout(){
+
+    localStorage.clear();
+
+    alert('Logged Out');
+
+    window.location.href = 'login.html';
+
+}
+
+</script>
+
+</body>
+</html>
